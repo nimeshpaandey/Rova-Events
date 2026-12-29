@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CMS Console — Rova Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark"><img src="assets/logo.jpg" alt="Rova Events" /></div>
+        <span class="brand-name">Rova CMS</span>
+      </a>
+      <nav class="nav-pills">
+        <a href="index.html" class="nav-pill-link">Live Site ↗</a>
+        <a href="book.html" class="nav-pill-link">Book Passes ↗</a>
+        <a href="admin.html" class="nav-pill-link active">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="padding:44px 0 80px;">
+    <div class="container">
+      <!-- Login -->
+      <div id="admin-login-card" class="panel" style="max-width:440px;margin:48px auto;">
+        <span class="eyebrow">Protected CMS</span>
+        <h2 style="margin-top:8px;">Admin Control Panel</h2>
+        <p style="font-size:0.86rem;color:var(--secondary-soft);margin-bottom:20px;">Password is verified securely on your Google Apps Script backend.</p>
+        <form id="admin-login-form">
+          <div class="form-group">
+            <label for="admin-pwd">Admin Password</label>
+            <input id="admin-pwd" type="password" class="input" placeholder="Enter admin password" required />
+          </div>
+          <button id="admin-login-btn" type="submit" class="btn btn-primary" style="width:100%;">Unlock Panel</button>
+        </form>
+      </div>
+
+      <!-- Workspace -->
+      <div id="admin-workspace" class="admin-grid hidden">
+        <aside class="admin-sidebar">
+          <div style="padding:6px 10px 14px;border-bottom:1px solid var(--tertiary-border);margin-bottom:12px;">
+            <span class="eyebrow">CMS Controller</span>
+            <h3 style="font-family:var(--font-serif);font-size:1.45rem;margin-top:2px;color:var(--primary);">Rova Events</h3>
+          </div>
+          <div class="admin-tab-list">
+            <button type="button" class="admin-tab-btn active" data-atab="atab-general">1. General & Hero</button>
+            <button type="button" class="admin-tab-btn" data-atab="atab-event">2. Events & Prices</button>
+            <button type="button" class="admin-tab-btn" data-atab="atab-sponsors">3. Sponsors</button>
+            <button type="button" class="admin-tab-btn" data-atab="atab-faqs">4. FAQs</button>
+            <button type="button" class="admin-tab-btn" data-atab="atab-payment">5. Payment & Contact</button>
+          </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--tertiary-border);">
+            <button type="button" id="admin-lock-btn" class="btn btn-outline btn-sm" style="width:100%;">Lock / Logout</button>
+          </div>
+        </aside>
+
+        <div>
+          <!-- Tab 1: General & Hero -->
+          <div id="atab-general" class="admin-panel-tab active panel">
+            <h2>General & Hero</h2>
+            <div class="toggle-card">
+              <div>
+                <strong>Ticket Bookings Open</strong>
+                <div style="font-size:0.8rem;color:var(--secondary-soft);">Toggle off to pause checkout and mark the site as Bookings Closed.</div>
+              </div>
+              <label class="switch"><input id="a-bookingOpen" type="checkbox" checked /><span class="slider"></span></label>
+            </div>
+
+            <div class="form-group">
+              <label for="a-announcement">Top Announcement Banner Text (blank to hide)</label>
+              <input id="a-announcement" type="text" class="input" />
+            </div>
+
+            <div class="upload-box">
+              <label style="display:block;font-size:0.8rem;font-weight:600;color:var(--secondary-soft);margin-bottom:8px;">Site Logo Image</label>
+              <div class="upload-row">
+                <input id="a-logoUrl" type="text" class="input" placeholder="Image URL or upload to Drive" />
+                <label class="upload-trigger">Upload Logo<input type="file" accept="image/*" class="asset-file" data-target="a-logoUrl" data-preview="prev-logo" data-asset-key="logo" /></label>
+              </div>
+              <img id="prev-logo" class="thumb-preview hidden" alt="Logo Preview" />
+            </div>
+
+            <div class="form-group"><label for="a-heroHeadline">Hero Headline</label><input id="a-heroHeadline" type="text" class="input" /></div>
+            <div class="form-group"><label for="a-heroSubtitle">Hero Subtitle</label><textarea id="a-heroSubtitle" class="input"></textarea></div>
+
+            <div class="upload-box">
+              <label style="display:block;font-size:0.8rem;font-weight:600;color:var(--secondary-soft);margin-bottom:8px;">Hero Background / Banner Image</label>
+              <div class="upload-row">
+                <input id="a-heroBgUrl" type="text" class="input" placeholder="Image URL or upload to Drive" />
+                <label class="upload-trigger">Upload Hero Image<input type="file" accept="image/*" class="asset-file" data-target="a-heroBgUrl" data-preview="prev-hero" data-asset-key="hero_bg" /></label>
+              </div>
+              <img id="prev-hero" class="thumb-preview hidden" alt="Hero Preview" />
+            </div>
+          </div>
+
+          <!-- Tab 2: Multi-Event Manager -->
+          <div id="atab-event" class="admin-panel-tab panel">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
+              <div>
+                <h2 style="margin-bottom:4px;">Events & Ticket Prices</h2>
+                <p style="font-size:0.84rem;color:var(--secondary-soft);">Add unlimited events, upload posters directly to Google Drive, edit all 6 pass prices, and choose your Featured Hero event.</p>
+              </div>
+              <button type="button" id="a-add-event-btn" class="btn btn-primary btn-sm">+ Add New Event</button>
+            </div>
+            <div id="a-events-editor"></div>
+          </div>
+
+          <!-- Tab 3: Sponsors -->
+          <div id="atab-sponsors" class="admin-panel-tab panel">
+            <h2>Sponsorship Tiers</h2>
+            <p style="font-size:0.84rem;color:var(--secondary-soft);margin-bottom:16px;">Enter one benefit bullet point per line.</p>
+            <div class="form-group"><label for="as-bronze-h">Bronze Heading</label><input id="as-bronze-h" type="text" class="input" /></div>
+            <div class="form-group"><label for="as-bronze-b">Bronze Benefits</label><textarea id="as-bronze-b" class="input"></textarea></div>
+            <div class="form-group"><label for="as-silver-h">Silver Heading</label><input id="as-silver-h" type="text" class="input" /></div>
+            <div class="form-group"><label for="as-silver-b">Silver Benefits</label><textarea id="as-silver-b" class="input"></textarea></div>
+            <div class="form-group"><label for="as-gold-h">Gold Heading</label><input id="as-gold-h" type="text" class="input" /></div>
+            <div class="form-group"><label for="as-gold-b">Gold Benefits</label><textarea id="as-gold-b" class="input"></textarea></div>
+          </div>
+
+          <!-- Tab 4: FAQs -->
+          <div id="atab-faqs" class="admin-panel-tab panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+              <h2 style="margin-bottom:0;">Dynamic FAQs</h2>
+              <button type="button" id="a-add-faq" class="btn btn-outline btn-sm">+ Add FAQ</button>
+            </div>
+            <div id="a-faq-editor"></div>
+          </div>
+
+          <!-- Tab 5: Payment & Contact -->
+          <div id="atab-payment" class="admin-panel-tab panel">
+            <h2>Payment & Contact</h2>
+            <div class="form-grid">
+              <div class="form-group"><label for="a-upiId">UPI ID</label><input id="a-upiId" type="text" class="input" /></div>
+              <div class="form-group"><label for="a-upiName">UPI Display Name</label><input id="a-upiName" type="text" class="input" /></div>
+            </div>
+
+            <div class="upload-box">
+              <label style="display:block;font-size:0.8rem;font-weight:600;color:var(--secondary-soft);margin-bottom:8px;">Payment QR Code Image</label>
+              <div class="upload-row">
+                <input id="a-qrUrl" type="text" class="input" placeholder="QR URL or upload to Drive" />
+                <label class="upload-trigger">Upload QR<input type="file" accept="image/*" class="asset-file" data-target="a-qrUrl" data-preview="prev-qr" data-asset-key="payment_qr" /></label>
+              </div>
+              <img id="prev-qr" class="thumb-preview hidden" alt="QR Preview" />
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group"><label for="a-whatsapp">WhatsApp Number</label><input id="a-whatsapp" type="text" class="input" /></div>
+              <div class="form-group"><label for="a-email">Support Email</label><input id="a-email" type="email" class="input" /></div>
+              <div class="form-group"><label for="a-igHandle">Instagram Handle</label><input id="a-igHandle" type="text" class="input" /></div>
+              <div class="form-group"><label for="a-igUrl">Instagram URL</label><input id="a-igUrl" type="url" class="input" /></div>
+            </div>
+          </div>
+
+          <div class="save-dock">
+            <span style="font-size:0.82rem;color:var(--secondary-soft);">All 5 tabs & events save directly to your Google Sheet Config tab.</span>
+            <button type="button" id="a-save-all" class="btn btn-primary">Publish Changes Live</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

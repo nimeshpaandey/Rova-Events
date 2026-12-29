@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Passes — Rova Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark"><img id="site-logo" src="assets/logo.jpg" alt="Rova Events Logo" /></div>
+        <span class="brand-name">Rova Events</span>
+      </a>
+      <nav class="nav-pills">
+        <a href="index.html" class="nav-pill-link">Home</a>
+        <a href="book.html" class="nav-pill-link active">Book Passes</a>
+        <a href="admin.html" class="nav-pill-link">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="padding:52px 0 80px;">
+    <div class="container">
+      <div style="margin-bottom:28px;">
+        <span class="eyebrow">Direct UPI Checkout</span>
+        <h1 id="book-title" style="font-family:var(--font-serif);font-size:clamp(2.1rem,4.5vw,3.1rem);margin:8px 0 4px;color:var(--primary);">New Year Celebration 2027 — DJ Night</h1>
+        <p id="book-subtitle" style="color:var(--secondary);font-weight:600;font-size:0.95rem;"></p>
+      </div>
+
+      <div id="book-closed-banner" class="banner-msg banner-err hidden">
+        <strong>Bookings are currently closed.</strong> Contact us on WhatsApp (<a id="closed-wa-link" href="#" target="_blank" style="text-decoration:underline;"></a>) for pass updates.
+      </div>
+
+      <div id="book-result-banner" class="banner-msg hidden"></div>
+
+      <div class="checkout-grid">
+        <div class="panel">
+          <h2>1. Event, Pass & Attendee Details</h2>
+          <form id="booking-form">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="book-event-select">Select Event</label>
+                <select id="book-event-select" class="input" required></select>
+              </div>
+
+              <div class="form-group full">
+                <label for="book-pass-select">Select Pass Category</label>
+                <select id="book-pass-select" class="input" required></select>
+              </div>
+
+              <div class="form-group">
+                <label for="book-qty">Quantity</label>
+                <div class="qty-stepper">
+                  <button type="button" id="qty-minus">−</button>
+                  <input id="book-qty" type="number" min="1" max="10" value="1" required />
+                  <button type="button" id="qty-plus">+</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="book-name">Full Name</label>
+                <input id="book-name" type="text" class="input" placeholder="e.g. Aarav Sharma" required />
+              </div>
+
+              <div class="form-group">
+                <label for="book-phone">WhatsApp / Phone Number</label>
+                <input id="book-phone" type="tel" class="input" placeholder="10-digit mobile number" required />
+              </div>
+
+              <div class="form-group">
+                <label for="book-email">Email Address</label>
+                <input id="book-email" type="email" class="input" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <h3 style="margin-top:22px;">3. Payment Verification</h3>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="book-utr">12-Digit UPI UTR / Reference Number</label>
+                <input id="book-utr" type="text" inputmode="numeric" maxlength="12" pattern="\d{12}" class="input" placeholder="Enter exact 12-digit UTR number" required />
+                <span style="font-size:0.78rem;color:var(--secondary);">Duplicate 12-digit UTR numbers are blocked automatically.</span>
+              </div>
+
+              <div class="form-group full">
+                <label for="book-screenshot">Upload Payment Screenshot (Max 2 MB)</label>
+                <input id="book-screenshot" type="file" accept="image/*" class="input" required />
+                <img id="book-shot-preview" class="thumb-preview hidden" alt="Payment Screenshot Preview" />
+              </div>
+            </div>
+
+            <button id="book-submit-btn" type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">Confirm & Submit Booking</button>
+          </form>
+        </div>
+
+        <aside class="panel">
+          <div class="pass-stub">
+            <div class="pass-stub-top">
+              <div>
+                <span id="stub-event-label" style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:#D9C9B2;">Digital Pass Preview</span>
+                <div id="stub-guest" style="font-family:var(--font-serif);font-size:1.55rem;margin-top:2px;">Guest Name</div>
+              </div>
+              <div id="stub-total" class="pass-stub-total">₹399</div>
+            </div>
+            <div id="stub-pass-line" style="font-size:0.84rem;color:#EFE9DE;">Entry Only - Single × 1</div>
+          </div>
+
+          <div style="text-align:center;">
+            <h2>2. Pay via UPI</h2>
+            <div class="qr-box"><img id="book-qr-img" src="assets/qr.jpg" alt="UPI Payment QR Code" /></div>
+            <p style="font-size:0.84rem;color:var(--secondary-soft);margin-bottom:10px;">Merchant: <strong id="book-upi-name" style="color:var(--primary);">Rova Events</strong></p>
+
+            <div class="upi-row">
+              <code id="book-upi-id">YOUR_UPI_ID@upi</code>
+              <button id="copy-upi-btn" type="button" class="btn btn-outline btn-sm">Copy</button>
+            </div>
+
+            <a id="book-upi-link" href="#" class="btn btn-primary" style="width:100%;">Pay via UPI App</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rova Events — Luxury Celebrations & Live Bookings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="announcement-bar" class="announcement-bar hidden"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark"><img id="site-logo" src="assets/logo.jpg" alt="Rova Events Logo" /></div>
+        <span class="brand-name">Rova Events</span>
+      </a>
+      <nav class="nav-pills">
+        <a href="index.html" class="nav-pill-link active">Home</a>
+        <a href="book.html" class="nav-pill-link">Book Passes</a>
+        <a href="admin.html" class="nav-pill-link">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-wrap">
+      <div class="container">
+        <div class="hero-header">
+          <span id="home-status-pill" class="status-pill"><span class="status-dot"></span><span id="home-status-text">Passes Live Now</span></span>
+          <h1 id="home-hero-headline" class="hero-title">An Evening of Timeless Celebration</h1>
+          <p id="home-hero-subtitle" class="hero-subtitle"></p>
+          <div class="hero-cta-row">
+            <a id="hero-reserve-btn" href="book.html" class="btn btn-primary">Reserve Your Pass</a>
+            <a href="#passes-section" class="btn btn-outline">Explore Pass Tiers</a>
+          </div>
+        </div>
+
+        <div class="hero-visual-stage">
+          <img id="home-hero-img" src="assets/hero.jpg" alt="Rova Events Outdoor Estate Gala" />
+          <div class="hero-visual-scrim"></div>
+          <div class="hero-floating-bar">
+            <div class="hero-event-brief">
+              <small id="home-event-cat">Flagship NYE Edition</small>
+              <strong id="home-event-name">New Year Celebration 2027 — DJ Night</strong>
+              <span id="home-event-date">31 Dec 2026 • 8:00 PM Onwards • Sahara Estates, Gorakhpur</span>
+            </div>
+            <div class="countdown-strip" aria-label="Event Countdown">
+              <div class="cd-unit"><span id="cd-days" class="cd-num">00</span><span class="cd-label">Days</span></div>
+              <div class="cd-unit"><span id="cd-hours" class="cd-num">00</span><span class="cd-label">Hrs</span></div>
+              <div class="cd-unit"><span id="cd-mins" class="cd-num">00</span><span class="cd-label">Min</span></div>
+              <div class="cd-unit"><span id="cd-secs" class="cd-num">00</span><span class="cd-label">Sec</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Event Spotlight -->
+    <section class="section">
+      <div class="container spotlight-grid">
+        <div class="poster-frame">
+          <span id="spotlight-cat-chip" class="poster-chip">Curated Nightlife</span>
+          <img id="home-poster-img" src="assets/poster.jpg" alt="Rova Events Featured Poster" />
+        </div>
+        <div class="spotlight-copy">
+          <span class="eyebrow">01 — Featured Experience</span>
+          <h2 id="spotlight-title">New Year Celebration 2027 — DJ Night</h2>
+          <p id="spotlight-date" class="spotlight-meta"></p>
+          <p id="spotlight-desc" style="color:var(--secondary-soft);"></p>
+
+          <div class="highlight-pills">
+            <div class="highlight-box"><small>Headline Talent</small><strong>DJ Aayu & Anchor Anisha</strong></div>
+            <div class="highlight-box"><small>Venue & Ambience</small><strong>Sahara Estates, Gorakhpur</strong></div>
+            <div class="highlight-box"><small>Pass Options</small><strong>Entry Only & Unlimited Dinner</strong></div>
+            <div class="highlight-box"><small>Verification</small><strong>Instant UPI + UTR Lock</strong></div>
+          </div>
+
+          <a id="spotlight-book-btn" href="book.html" class="btn btn-primary">Book Passes Online →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events Catalog -->
+    <section id="all-events-section" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">02 — Event Calendar</span>
+            <h2>Upcoming Events</h2>
+          </div>
+          <p>Explore our live lineup of curated celebrations and book passes directly for any upcoming event.</p>
+        </div>
+        <div id="home-events-grid" class="events-catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- Featured Event Pass Tiers -->
+    <section id="passes-section" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">03 — Pass Tiers</span>
+            <h2 id="passes-section-heading">Select Your Invitation</h2>
+          </div>
+          <p>Tap any tier below to jump straight into UPI checkout with your pass pre-selected.</p>
+        </div>
+
+        <div class="passes-grid">
+          <div class="pass-collection">
+            <div class="collection-top">
+              <div><span class="eyebrow">Category A</span><h3>Entry Only Passes</h3></div>
+              <span class="misc-tag">Arena Access</span>
+            </div>
+            <a href="book.html?pass=entry_single" class="pass-row" data-pick-pass="entry_single">
+              <div><strong>Single Entry</strong><small>Admits 1 guest • Full DJ & celebration arena</small></div>
+              <div class="pass-price-tag"><span id="price-lbl-entry_single">₹399</span><span class="arrow">→</span></div>
+            </a>
+            <a href="book.html?pass=entry_couple" class="pass-row" data-pick-pass="entry_couple">
+              <div><strong>Couple Entry</strong><small>Admits 2 guests • Express couple check-in</small></div>
+              <div class="pass-price-tag"><span id="price-lbl-entry_couple">₹699</span><span class="arrow">→</span></div>
+            </a>
+            <a href="book.html?pass=entry_group4" class="pass-row" data-pick-pass="entry_group4">
+              <div><strong>Family / Group of 4</strong><small>Admits 4 guests • Best value group access</small></div>
+              <div class="pass-price-tag"><span id="price-lbl-entry_group4">₹1,199</span><span class="arrow">→</span></div>
+            </a>
+          </div>
+
+          <div class="pass-collection signature">
+            <div class="collection-top">
+              <div><span class="eyebrow">Category B</span><h3>Snacks + Unlimited Dinner</h3></div>
+              <span class="misc-tag">Signature Dining</span>
+            </div>
+            <a href="book.html?pass=dinner_single" class="pass-row" data-pick-pass="dinner_single">
+              <div><strong>Single (Snacks + Dinner)</strong><small>Venue entry + starter snacks + unlimited buffet</small></div>
+              <div class="pass-price-tag"><span id="price-lbl-dinner_single">₹1,499</span><span class="arrow">→</span></div>
+            </a>
+            <a href="book.html?pass=dinner_couple" class="pass-row" data-pick-pass="dinner_couple">
+              <div><strong>Couple (Snacks + Dinner)</strong><small>Entry for 2 + starter snacks + unlimited buffet</small></div>
+              <div class="pass-price-tag"><span id="price-lbl-dinner_couple">₹2,799</span><span class="arrow">→</span></div>
+            </a>
+            <a href="book.html?pass=dinner_group4" class="pass-row" data-pick-pass="dinner_group4">
+              <div><strong>Family / Group of 4 (Snacks + Dinner)</strong><small>Entry for 4 + starter snacks + unlimited buffet</small></div>
+              <div class="pass-price-tag"><span id="price-lbl-dinner_group4">₹4,499</span><span class="arrow">→</span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsors -->
+    <section id="sponsors" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">04 — Brand Partnerships</span><h2>Sponsorship Tiers</h2></div>
+          <p>Showcase your brand to 1,000+ celebratory guests with curated stage, lounge, and digital visibility.</p>
+        </div>
+
+        <div class="sponsors-grid">
+          <div class="sponsor-card">
+            <span class="eyebrow">Tier 01 — Bronze</span>
+            <h3 id="home-sp-bronze-head">Bronze Partner</h3>
+            <ul id="home-sp-bronze-list" class="sponsor-list"></ul>
+            <a id="home-sp-bronze-cta" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Inquire on WhatsApp</a>
+          </div>
+          <div class="sponsor-card">
+            <span class="eyebrow">Tier 02 — Silver</span>
+            <h3 id="home-sp-silver-head">Silver Partner</h3>
+            <ul id="home-sp-silver-list" class="sponsor-list"></ul>
+            <a id="home-sp-silver-cta" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Inquire on WhatsApp</a>
+          </div>
+          <div class="sponsor-card flagship-tier">
+            <span class="eyebrow">Tier 03 — Flagship Gold</span>
+            <h3 id="home-sp-gold-head">Gold Title Partner</h3>
+            <ul id="home-sp-gold-list" class="sponsor-list"></ul>
+            <a id="home-sp-gold-cta" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Become Title Partner</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section id="faqs" class="section">
+      <div class="container faq-grid">
+        <div>
+          <span class="eyebrow">05 — Concierge</span>
+          <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,4vw,3rem);line-height:1.08;margin:10px 0 14px;color:var(--primary);">Frequently Asked Questions</h2>
+          <p style="color:var(--secondary-soft);margin-bottom:24px;">Need assistance with group bookings, sponsorship packages, or UPI confirmation? Reach our team directly.</p>
+          <a id="home-faq-wa" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Message on WhatsApp →</a>
+        </div>
+        <div id="home-faq-list" class="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-name" style="font-size:1.25rem;">Rova Events</div>
+        <p style="font-size:0.82rem;color:var(--secondary);margin-top:2px;">Curated luxury celebrations & seamless digital ticketing.</p>
+      </div>
+      <div class="footer-links">
+        <a id="ft-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="ft-email" href="#">Email</a>
+        <a id="ft-ig" href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="admin.html">Admin Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
